@@ -1,0 +1,16 @@
+# Core ML/Data Science
+torch>=2.10.0
+torchvision>=0.25.0
+transformers>=5.2.0
+numpy>=2.4.2
+pandas>=3.0.1
+scipy>=1.17.1
+scikit-learn>=1.8.0
+
+# Visualization
+matplotlib>=3.10.8
+
+# Utilities
+tqdm>=4.67.3
+jaxtyping>=0.3.9
+accelerate>=1.12.0

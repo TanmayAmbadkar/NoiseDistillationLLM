@@ -1,0 +1,7 @@
+{
+  "C4_no_distill": -1.6463440438111623,
+  "C1_pure_random": -2.0673205693562826,
+  "C2_template_random_KL": -1.8713442405064902,
+  "C2_template_random_MSE": -1.236545701821645,
+  "C3_template_real": -1.073101915915807
+}
