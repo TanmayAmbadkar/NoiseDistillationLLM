@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N gemma_d10
+#PBS -l select=1:ncpus=8:mem=64gb:ngpus=1
+#PBS -l walltime=4:00:00
+#PBS -j oe
+#PBS -o /scratch/tsa5252/takehome_20260128/results/gemma_distill_10epoch.log
+
+cd /scratch/tsa5252/takehome_20260128
+
+source /scratch/tsa5252/anaconda3/etc/profile.d/conda.sh
+conda activate grpo_env
+
+export HF_HOME=/scratch/tsa5252/hf_cache
+export HF_DATASETS_CACHE=/scratch/tsa5252/hf_cache/datasets
+export TRANSFORMERS_CACHE=/scratch/tsa5252/hf_cache
+export HF_TOKEN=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
+export CUDA_VISIBLE_DEVICES=0
+
+python3 -u scripts/gemma_distill_10epoch.py
