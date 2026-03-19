@@ -1,0 +1,24 @@
+#!/bin/bash
+#PBS -l ngpus=1
+#PBS -l ncpus=4
+#PBS -l mem=64g
+#PBS -l walltime=01:00:00
+#PBS -q workq
+#PBS -N eval_base
+#PBS -o results/eval_base.log
+#PBS -e results/eval_base.err
+
+cd $PBS_O_WORKDIR
+
+source /scratch/tsa5252/anaconda3/etc/profile.d/conda.sh
+conda activate grpo_env
+
+export HF_HOME=/scratch/tsa5252/hf_cache
+export HF_DATASETS_CACHE=/scratch/tsa5252/hf_cache/datasets
+export HF_TOKEN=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
+
+echo "Evaluating base Mistral-7B (no safety tuning) as baseline..."
+
+python scripts/evaluate_base_mistral.py
+
+echo "Evaluation complete."

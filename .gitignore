@@ -48,3 +48,7 @@ plots_b/
 
 # Generated bundles
 *.zip
+
+archive
+results
+logs

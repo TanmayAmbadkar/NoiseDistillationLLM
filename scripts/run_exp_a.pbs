@@ -1,0 +1,32 @@
+#!/bin/bash
+#PBS -l ngpus=2
+#PBS -l ncpus=8
+#PBS -l mem=96g
+#PBS -l walltime=01:00:00
+#PBS -q workq
+#PBS -N exp_a_full_10ep
+#PBS -o results/exp_a.log
+#PBS -e results/exp_a.err
+
+cd $PBS_O_WORKDIR
+
+# Activate environment
+source /scratch/tsa5252/anaconda3/etc/profile.d/conda.sh
+conda activate grpo_env
+
+# Environment variables
+export HF_HOME=/scratch/tsa5252/hf_cache
+export HF_DATASETS_CACHE=/scratch/tsa5252/hf_cache/datasets
+export TRANSFORMERS_CACHE=/scratch/tsa5252/hf_cache
+export HF_TOKEN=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
+export PYTHONPATH=$PBS_O_WORKDIR:$PYTHONPATH
+
+# Use 2 GPUs - device_map="auto" will use both if needed
+export CUDA_VISIBLE_DEVICES=0,1
+
+echo "Starting Experiment A: Full Model + 10 Epochs (2 GPUs)..."
+
+# Run experiment
+python3 scripts/exp_a_full_10epoch.py
+
+echo "Experiment A finished."

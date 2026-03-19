@@ -1,0 +1,18 @@
+#!/bin/bash
+#PBS -l ngpus=1
+#PBS -l ncpus=8
+#PBS -l walltime=00:30:00
+#PBS -q workq
+#PBS -N test_qwen_distill
+#PBS -l mem=64g
+
+cd $PBS_O_WORKDIR
+source ~/.bashrc2
+source /scratch/tsa5252/anaconda3/etc/profile.d/conda.sh
+conda activate grpo_env
+
+export PYTHONPATH=$PBS_O_WORKDIR
+export HF_HOME=/scratch/tsa5252/hf_cache
+export CUDA_VISIBLE_DEVICES=0 # Use just one for testing
+
+python scripts/test_distilled_model.py

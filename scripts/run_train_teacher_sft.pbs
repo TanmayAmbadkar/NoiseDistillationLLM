@@ -1,0 +1,35 @@
+#!/bin/bash
+#PBS -l ngpus=4
+#PBS -l ncpus=16
+#PBS -l mem=128g
+#PBS -l walltime=08:00:00
+#PBS -q workq
+#PBS -N train_safety_teacher
+#PBS -o results/train_safety_teacher.log
+#PBS -e results/train_safety_teacher.err
+
+cd $PBS_O_WORKDIR
+
+# Activate environment
+source /scratch/tsa5252/anaconda3/etc/profile.d/conda.sh
+conda activate grpo_env
+
+# Environment variables
+export HF_HOME=/scratch/tsa5252/hf_cache
+export HF_DATASETS_CACHE=/scratch/tsa5252/hf_cache/datasets
+export HF_TOKEN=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
+
+# Multi-GPU setup
+export NCCL_P2P_DISABLE=1
+export NCCL_IB_DISABLE=1
+
+echo "Starting SFT training for French teacher model..."
+
+# Using accelerate to launch the trainer if it's set up for multi-gpu
+# Alternatively, transformers.Trainer handles multi-gpu if launched correctly
+accelerate launch \
+    --num_processes 4 \
+    --mixed_precision bf16 \
+    scripts/train_teacher_sft_lora.py
+
+echo "Training complete."

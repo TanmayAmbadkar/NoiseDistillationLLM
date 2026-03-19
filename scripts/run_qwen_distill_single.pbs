@@ -1,0 +1,32 @@
+#!/bin/bash
+#PBS -l ngpus=1
+#PBS -l ncpus=4
+#PBS -l mem=64g
+#PBS -l walltime=03:00:00
+#PBS -q workq
+#PBS -N qwen_distill_single
+#PBS -o results/qwen_distill_single.log
+#PBS -e results/qwen_distill_single.err
+
+cd $PBS_O_WORKDIR
+
+# Activate environment
+source /scratch/tsa5252/anaconda3/etc/profile.d/conda.sh
+conda activate grpo_env
+
+# Environment variables
+export HF_HOME=/scratch/tsa5252/hf_cache
+export HF_DATASETS_CACHE=/scratch/tsa5252/hf_cache/datasets
+export TRANSFORMERS_CACHE=/scratch/tsa5252/hf_cache
+export HF_TOKEN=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
+export PYTHONPATH=$PBS_O_WORKDIR:$PYTHONPATH
+
+# Single GPU - no distributed setup needed
+export CUDA_VISIBLE_DEVICES=0
+
+echo "Starting Qwen Distillation (Single GPU)..."
+
+# Run distillation
+python3 scripts/run_qwen_distill_single_gpu.py
+
+echo "Distillation finished."

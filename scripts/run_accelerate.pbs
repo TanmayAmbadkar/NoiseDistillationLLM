@@ -1,0 +1,43 @@
+#!/bin/bash
+#PBS -l ngpus=8
+#PBS -l ncpus=32
+#PBS -l walltime=12:00:00
+#PBS -q workq
+#PBS -N qwen35_distill
+#PBS -M tsa5252@psu.edu
+#PBS -m bea
+#PBS -l mem=256g
+
+cd $PBS_O_WORKDIR
+source ~/.bashrc2
+source /scratch/tsa5252/anaconda3/etc/profile.d/conda.sh
+conda activate grpo_env
+
+echo "Job Identity: $PBS_JOBID"
+echo "Running on node: $(hostname)"
+echo "Start time: $(date)"
+echo "CWD: $(pwd)"
+echo "------------------------------------------------------"
+
+# Disable networking protocols if they conflict with your cluster topology
+export NCCL_P2P_DISABLE=1
+export NCCL_IB_DISABLE=1
+
+# Expose the modular package to Python's import path
+export PYTHONPATH=$PBS_O_WORKDIR
+
+# Launch the modular training script using Hugging Face accelerate with FSDP explicitly enabled
+echo "Initially visible GPUs: $CUDA_VISIBLE_DEVICES"
+
+accelerate launch \
+  --num_processes 8 \
+  --mixed_precision bf16 \
+  --use_fsdp \
+  --fsdp_auto_wrap_policy TRANSFORMER_BASED_WRAP \
+  --fsdp_transformer_layer_cls_to_wrap Qwen3_5DecoderLayer \
+  --fsdp_backward_prefetch BACKWARD_POST \
+  --fsdp_state_dict_type FULL_STATE_DICT \
+  scripts/train.py
+
+echo "------------------------------------------------------"
+echo "Job finished at: $(date)"

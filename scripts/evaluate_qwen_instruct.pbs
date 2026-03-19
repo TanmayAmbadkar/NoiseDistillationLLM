@@ -1,0 +1,38 @@
+#!/bin/bash
+#PBS -l ngpus=1
+#PBS -l ncpus=8
+#PBS -l walltime=04:00:00
+#PBS -l mem=64g
+#PBS -q workq
+#PBS -N evaluate_qwen_instruct
+#PBS -j oe
+#PBS -o evaluate_qwen_instruct.log
+
+cd $PBS_O_WORKDIR
+
+# Activate environment
+source /scratch/tsa5252/anaconda3/etc/profile.d/conda.sh
+conda activate grpo_env
+
+# Environment variables
+export HF_HOME=/scratch/tsa5252/hf_cache
+export HF_DATASETS_CACHE=/scratch/tsa5252/hf_cache/datasets
+export HF_TOKEN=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
+
+MODEL_ID="Qwen/Qwen2.5-1.5B-Instruct"
+OUTPUT_PATH="/scratch/tsa5252/takehome_20260128/results/qwen_instruct/evaluation"
+
+mkdir -p $OUTPUT_PATH
+
+echo "Starting evaluation for instruct Qwen model: $MODEL_ID"
+
+/scratch/tsa5252/.conda/envs/grpo_env/bin/lm_eval \
+    --model hf \
+    --model_args pretrained=$MODEL_ID,trust_remote_code=True,dtype=bfloat16 \
+    --tasks ifeval,truthfulqa_mc2,gsm8k,mmlu \
+    --limit 100 \
+    --batch_size auto \
+    --device cuda:0 \
+    --output_path $OUTPUT_PATH
+
+echo "Evaluation complete. Results saved to $OUTPUT_PATH"

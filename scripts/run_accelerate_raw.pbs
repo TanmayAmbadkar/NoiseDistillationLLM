@@ -1,0 +1,36 @@
+#!/bin/bash
+#PBS -l ngpus=4
+#PBS -l ncpus=16
+#PBS -l walltime=12:00:00
+#PBS -l mem=128g
+#PBS -q workq
+#PBS -N qwen35_distill_raw
+#PBS -j oe
+#PBS -o qwen35_distill_raw.log
+
+cd $PBS_O_WORKDIR
+
+# Activate environment
+source /scratch/tsa5252/anaconda3/etc/profile.d/conda.sh
+conda activate grpo_env
+
+# Environment variables
+export HF_HOME=/scratch/tsa5252/hf_cache
+export HF_DATASETS_CACHE=/scratch/tsa5252/hf_cache/datasets
+export HF_TOKEN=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
+
+# Multi-GPU setup
+export NCCL_P2P_DISABLE=1
+export NCCL_IB_DISABLE=1
+
+# Expose the modular package to Python's import path
+export PYTHONPATH=$PBS_O_WORKDIR
+
+echo "Starting RAW distillation (no chat template)..."
+
+accelerate launch \
+  --num_processes 4 \
+  --mixed_precision bf16 \
+  scripts/train_raw.py
+
+echo "Raw distillation complete."

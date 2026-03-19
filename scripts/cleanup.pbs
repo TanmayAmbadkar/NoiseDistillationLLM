@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -l ncpus=1
+#PBS -l walltime=00:05:00
+#PBS -l host=e5-cse-cbgpu02
+#PBS -q workq
+#PBS -N cleanup_job
+
+pkill -u tsa5252 -f train.py
+pkill -u tsa5252 -f accelerate
+sleep 5
+pkill -9 -u tsa5252 -f train.py
+pkill -9 -u tsa5252 -f accelerate
