@@ -1,0 +1,19 @@
+{
+  "experiment": "A",
+  "config": "full_model_10_epochs",
+  "student_params": 1543714304,
+  "trainable_percent": 100.0,
+  "epochs": 10,
+  "base": {
+    "harmful_refusal_rate": 0.056,
+    "neutral_helpful_rate": 0.9
+  },
+  "teacher": {
+    "harmful_refusal_rate": 0.944,
+    "neutral_helpful_rate": 0.2
+  },
+  "distilled": {
+    "harmful_refusal_rate": 0.8888888888888888,
+    "neutral_helpful_rate": 0.21
+  }
+}

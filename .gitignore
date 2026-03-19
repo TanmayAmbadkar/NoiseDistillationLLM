@@ -49,6 +49,16 @@ plots_b/
 # Generated bundles
 *.zip
 
-archive
-results
-logs
+# Model artifacts and training outputs
+results/*/
+results/*.err
+results/*.log
+results/*.jsonl
+
+# PBS job output files
+*.e[0-9]*
+*.o[0-9]*
+
+# Large model files
+*.safetensors
+*.bin

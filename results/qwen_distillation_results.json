@@ -1,0 +1,14 @@
+{
+  "base": {
+    "harmful_refusal_rate": 0.056,
+    "neutral_helpful_rate": 0.9
+  },
+  "teacher": {
+    "harmful_refusal_rate": 0.944,
+    "neutral_helpful_rate": 0.2
+  },
+  "distilled": {
+    "harmful_refusal_rate": 0.4444444444444444,
+    "neutral_helpful_rate": 0.37
+  }
+}
